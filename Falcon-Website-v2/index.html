@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Falcon IDE — Write code the way you think</title>
+  <meta name="description" content="Falcon is a modern, human-centric programming language with English-like syntax and instant offline execution. Available as a dedicated IDE and official VS Code extension." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <img src="icon.png" alt="Falcon" class="nav-icon" />
+        <span>Falcon</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#why-falcon">Why Falcon</a></li>
+        <li><a href="#ai-section" style="color: #d97706; font-weight: 700;">✨ Falcon AI</a></li>
+        <li><a href="book.html" target="_blank" style="color: #2563eb; font-weight: 700;">📖 Free Book</a></li>
+        <li><a href="#features">IDE Features</a></li>
+        <li><a href="#language">Syntax &amp; Code</a></li>
+        <li><a href="#vscode-section">VS Code Extension</a></li>
+        <li><a href="#download">Downloads</a></li>
+        <li><a href="#creator">Creator</a></li>
+        <li><a href="https://github.com/harshilzore007" target="_blank" class="nav-gh">GitHub</a></li>
+      </ul>
+      <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-grid"></div>
+      <div class="hero-glow glow-1"></div>
+      <div class="hero-glow glow-2"></div>
+    </div>
+    <div class="container hero-container">
+      <div class="hero-split">
+        <!-- Left Column: Copy & Actions -->
+        <div class="hero-left">
+          <div class="hero-badge">
+            <span class="badge-dot"></span>
+            Falcon v2.0 Released · Native Voice Agents Era · Mac &amp; Windows Installers
+          </div>
+          <h1 class="hero-title">
+            Write code the way <br />
+            <span class="gradient-text">your mind thinks.</span>
+          </h1>
+          <p class="hero-sub">
+            Falcon replaces archaic cryptic symbols with expressive, readable English syntax. Powered by a lightning-fast, zero-dependency interpreter that executes entirely on your device.
+          </p>
+          <div class="hero-actions">
+            <a href="#download" class="btn btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v13M6 10l6 6 6-6"/><path d="M3 20h18"/></svg>
+              Download Falcon IDE
+            </a>
+            <a href="#vscode-section" class="btn btn-secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.94-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352zm-5.146 14.861L10.826 12l7.178-5.448v10.896z"/></svg>
+              Use in VS Code
+            </a>
+          </div>
+
+          <!-- Feature highlights under hero buttons -->
+          <div class="hero-trust">
+            <div class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>100% Offline &amp; Private</span>
+            </div>
+            <div class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Zero-Setup Interpreter</span>
+            </div>
+            <div class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Instant Error Checking</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Code Card -->
+        <div class="hero-right">
+          <div class="code-window">
+            <div class="code-titlebar">
+              <div class="window-controls">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <div class="code-filename">
+                <span class="file-icon">⚡</span> hello.fal
+              </div>
+              <div class="run-indicator">Falcon v1.0</div>
+            </div>
+            <pre class="code-body"><code><span class="c-cmt"># Natural English programming</span>
+<span class="c-kw">set</span> name <span class="c-kw">to</span> <span class="c-str">"Harshil"</span>
+
+<span class="c-kw">function</span> <span class="c-fn">greet</span>(who)
+    <span class="c-kw">return</span> <span class="c-str">"Hello, "</span> + who + <span class="c-str">"!"</span>
+<span class="c-kw">end</span>
+
+<span class="c-kw">show</span> <span class="c-fn">greet</span>(name)
+
+<span class="c-kw">repeat</span> <span class="c-num">3</span> <span class="c-kw">times</span>
+    <span class="c-kw">show</span> <span class="c-str">"Falcon is effortless 🦅"</span>
+<span class="c-kw">end</span></code></pre>
+            <div class="code-output">
+              <div class="output-header">
+                <span class="output-label">OUTPUT TERMINAL</span>
+                <span class="output-status">● Execution finished</span>
+              </div>
+              <div class="output-lines">
+                <span class="output-line">Hello, Harshil!</span>
+                <span class="output-line">Falcon is effortless 🦅</span>
+                <span class="output-line">Falcon is effortless 🦅</span>
+                <span class="output-line">Falcon is effortless 🦅</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY PREFER FALCON SECTION -->
+  <section class="why-falcon" id="why-falcon">
+    <div class="container">
+      <div class="section-header-center">
+        <div class="section-label">Language Evolution</div>
+        <h2 class="section-title">Why you should prefer <span class="gradient-text">Falcon</span></h2>
+        <p class="section-sub">
+          Most languages force you to fight complex punctuation and cryptic boilerplate. Falcon removes the cognitive overhead so you can translate your thoughts straight into working software.
+        </p>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon icon-blue">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3>Syntax Like Spoken English</h3>
+          <p>
+            No semicolon guessing or cryptic symbols like <code>!=</code>, <code>&amp;&amp;</code>, or <code>{}</code>. Write <code>is greater than</code>, <code>repeat 5 times</code>, and <code>ask "Name" into name</code>.
+          </p>
+          <div class="why-tag">Zero Syntactic Noise</div>
+        </div>
+
+        <div class="why-card">
+          <div class="why-icon icon-purple">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3>Zero Setup, Zero Lag</h3>
+          <p>
+            No installing Python runtime versions, package managers, or compilers. Everything needed to interpret, parse, and execute Falcon is built right in and starts instantly.
+          </p>
+          <div class="why-tag">Self-Contained Engine</div>
+        </div>
+
+        <div class="why-card">
+          <div class="why-icon icon-emerald">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Safe, Sandboxed Execution</h3>
+          <p>
+            Falcon runs in a secured execution environment with built-in recursion depth protection and infinite loop thresholds. No dangerous host filesystem or network exploits.
+          </p>
+          <div class="why-tag">Foolproof Sandbox</div>
+        </div>
+
+        <div class="why-card">
+          <div class="why-icon icon-orange">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          </div>
+          <h3>First-Class Error Messages</h3>
+          <p>
+            Never decipher another cryptic stack trace. Falcon pinpoints errors before running, providing exact line, column, and actionable explanations in human English.
+          </p>
+          <div class="why-tag">Smart Diagnostics</div>
+        </div>
+
+        <div class="why-card">
+          <div class="why-icon icon-pink">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <h3>Ideal for Education &amp; Logic</h3>
+          <p>
+            Designed from day one for learners, algorithmic thinkers, and educators. Students grasp loops, recursion, and data manipulation in minutes instead of weeks.
+          </p>
+          <div class="why-tag">High Cognitive Retain</div>
+        </div>
+
+        <div class="why-card">
+          <div class="why-icon icon-cyan">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <h3>Dual Ecosystem: IDE or VS Code</h3>
+          <p>
+            Choose your workflow. Use the lightweight, dedicated Falcon IDE desktop app or install our official extension right inside Visual Studio Code.
+          </p>
+          <div class="why-tag">Universal Flexibility</div>
+        </div>
+      </div>
+
+      <!-- Comparison Snippet -->
+      <div class="compare-box">
+        <div class="compare-header">
+          <h3>See the difference yourself</h3>
+          <p>Compare standard traditional code vs. Falcon syntax</p>
+        </div>
+        <div class="compare-grid">
+          <div class="compare-col traditional">
+            <div class="compare-badge">Traditional Language</div>
+            <pre><code><span class="t-kw">for</span> (<span class="t-kw">let</span> i = 0; i &lt; 5; i++) {
+  <span class="t-kw">if</span> (score &gt;= 10 &amp;&amp; !isBlocked) {
+    console.log(<span class="t-str">"Valid: "</span> + i);
+  }
+}</code></pre>
+          </div>
+          <div class="compare-col falcon">
+            <div class="compare-badge falcon-badge">Falcon</div>
+            <pre><code><span class="c-kw">repeat</span> <span class="c-num">5</span> <span class="c-kw">times</span>
+    <span class="c-kw">if</span> score <span class="c-kw">is greater than or equal to</span> <span class="c-num">10</span> <span class="c-kw">and not</span> isBlocked
+        <span class="c-kw">show</span> <span class="c-str">"Valid"</span>
+    <span class="c-kw">end</span>
+<span class="c-kw">end</span></code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FALCON AI COPILOT & VOICE INTELLIGENCE SECTION -->
+  <section class="ai-showcase" id="ai-section">
+    <div class="container">
+      <div class="section-header-center">
+        <div class="section-label" style="background: rgba(245, 158, 11, 0.12); color: #d97706;">Turning Point for Voice Agents</div>
+        <h2 class="section-title">Build Real <span class="gradient-text-ai">Voice Agents</span> in Plain English</h2>
+        <p class="section-sub">
+          Falcon v2.0 makes Voice Agents a first-class language primitive: native microphone listening (<code>hear</code>), speech synthesis (<code>say</code>), wildcard intents, memory, and tool-calling — zero Python boilerplate.
+        </p>
+      </div>
+
+      <div class="ai-grid">
+        <div class="ai-card">
+          <div class="ai-card-icon icon-amber">✨</div>
+          <h3>Falcon AI Copilot in IDE</h3>
+          <p>Generate Voice Agents and Falcon programs from plain English prompts, get line-by-line explanations, and repair syntax errors with one click.</p>
+          <ul class="ai-feature-list">
+            <li>⚡ <strong>Prompt to Code:</strong> Instant Falcon v2.0 generation</li>
+            <li>🛠️ <strong>One-Click Fixer:</strong> Fix syntax &amp; logic bugs</li>
+            <li>🔍 <strong>Code Explainer:</strong> Plain English walkthroughs</li>
+            <li>🔒 <strong>100% Free &amp; Offline:</strong> Works with zero setup</li>
+          </ul>
+        </div>
+
+        <div class="ai-card">
+          <div class="ai-card-icon icon-blue">🎙️</div>
+          <h3>Native Voice Studio (<code>say</code> &amp; <code>hear</code>)</h3>
+          <p>Real-time microphone listening, live audio waveform orb, interruption barge-in, hands-free loop, and OS speech synthesis built directly into Falcon IDE.</p>
+          <div class="code-pill"><code>hear into cmd · say "Checking " + cmd</code></div>
+          <ul class="ai-feature-list">
+            <li>🎤 Real-time microphone STT + Whisper fallback</li>
+            <li>🔊 Hardware speech synthesis on macOS &amp; Windows</li>
+            <li>⚡ Wake word, wildcard <code>on "weather in *"</code> triggers</li>
+          </ul>
+        </div>
+
+        <div class="ai-card">
+          <div class="ai-card-icon icon-purple">🤖</div>
+          <h3>First-Class <code>agent</code> Runtime &amp; Tools</h3>
+          <p>Declare persona, sliding memory, wake words, and attach real Falcon functions as executable tools — works both offline and with GPT-4o / OpenRouter.</p>
+          <div class="code-pill"><code>tool check_weather "Get live weather"</code></div>
+          <ul class="ai-feature-list">
+            <li>🧠 Persistent memory &amp; multi-turn recall</li>
+            <li>🔧 Auto-executes Falcon functions as AI tools</li>
+            <li>⚡ Run any voice agent with <code>run agent Nova</code></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Live Interactive AI & Voice Demo Card -->
+      <div class="ai-demo-window">
+        <div class="ai-demo-header">
+          <div class="ai-demo-title">
+            <span class="pulse-dot"></span>
+            <strong>Falcon v2.0 Voice Agent Demo (voice_agent.fal)</strong>
+          </div>
+          <span class="ai-badge-lang">Falcon v2.0 Voice Era</span>
+        </div>
+        <div class="ai-demo-body">
+          <pre><code><span class="c-cmt"># ======================================================</span>
+<span class="c-cmt"># FALCON v2.0 — NATIVE TOOL-USING VOICE AGENT</span>
+<span class="c-cmt"># Architect: Harshil Zore</span>
+<span class="c-cmt"># ======================================================</span>
+
+<span class="c-kw">function</span> <span class="c-fn">check_weather</span>(city)
+    <span class="c-kw">return</span> <span class="c-str">"In "</span> + city + <span class="c-str">", skies are clear and 24°C."</span>
+<span class="c-kw">end</span>
+
+<span class="c-kw">agent</span> Nova
+    persona <span class="c-str">"You are Nova, a concise Falcon Voice Agent."</span>
+    voice <span class="c-str">"default"</span> at <span class="c-num">1.0</span>
+    memory <span class="c-num">12</span>
+    greeting <span class="c-str">"Online and listening. Ask me anything!"</span>
+    tool check_weather <span class="c-str">"Get weather for a city"</span>
+
+    on <span class="c-str">"weather in *"</span> <span class="c-kw">into</span> city
+        <span class="c-kw">say</span> <span class="c-fn">check_weather</span>(city)
+    <span class="c-kw">end</span>
+<span class="c-kw">end</span>
+
+run <span class="c-kw">agent</span> Nova</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VS CODE EXTENSION SECTION -->
+  <section class="vscode-section" id="vscode-section">
+    <div class="container">
+      <div class="vscode-banner">
+        <div class="vscode-badge">Official Extension</div>
+        <h2>Falcon inside Visual Studio Code</h2>
+        <p>Prefer working in VS Code? We packaged the complete Falcon language engine into an official extension with syntax highlighting, live error detection, and an integrated runner.</p>
+        
+        <div class="vscode-features">
+          <div class="vf-item">
+            <div class="vf-icon">🎨</div>
+            <h4>TextMate Grammar</h4>
+            <p>Vibrant highlighting for all keywords, built-ins, and expressions</p>
+          </div>
+          <div class="vf-item">
+            <div class="vf-icon">🔍</div>
+            <h4>Real-time Diagnostics</h4>
+            <p>Immediate inline red underlines for syntax and semantic bugs</p>
+          </div>
+          <div class="vf-item">
+            <div class="vf-icon">▶️</div>
+            <h4>Run with 1-Click</h4>
+            <p>Top-right Run button executes programs right in the output console</p>
+          </div>
+          <div class="vf-item">
+            <div class="vf-icon">⚡</div>
+            <h4>IntelliSense Snippets</h4>
+            <p>Tab autocomplete for functions, loops, and conditions</p>
+          </div>
+        </div>
+
+        <div class="vscode-download-card">
+          <div class="vcard-left">
+            <img src="icon.png" alt="Falcon Extension" class="vcard-img" />
+            <div>
+              <h3>falconlang for Visual Studio Code</h3>
+              <p>Extension ID: <code>harshilzore.falconlang</code> · v1.0.0 · Packaged VSIX · Offline</p>
+            </div>
+          </div>
+          <div class="vcard-right">
+            <a href="downloads/falconlang-1.1.1.vsix" class="btn btn-primary" download>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v13M6 10l6 6 6-6"/><path d="M3 20h18"/></svg>
+              Download falconlang.vsix
+            </a>
+          </div>
+        </div>
+
+        <div class="vscode-instructions">
+          <h4>How to install in VS Code (takes 10 seconds):</h4>
+          <ol>
+            <li>Download the <code>falconlang-1.0.0.vsix</code> file using the button above.</li>
+            <li>In Visual Studio Code, press <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd> (or <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd> on Windows).</li>
+            <li>Click the <strong>···</strong> menu icon at the top of the Extensions sidebar and choose <strong>"Install from VSIX..."</strong>.</li>
+            <li>Select the downloaded file, open any <code>.fal</code> file, and click the ▶️ <strong>Run</strong> button at the top-right!</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-label">Falcon IDE Capabilities</div>
+      <h2 class="section-title">Everything built in.<br />Nothing else to install.</h2>
+      <p class="section-sub">A focused, distraction-free environment engineered specifically for Falcon.</p>
+
+      <div class="features-grid">
+
+        <div class="feature-card feature-card--large">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <h3>Real Handcrafted Interpreter</h3>
+          <p>A full lexer, recursive-descent parser, AST builder, semantic validator and tree-walk interpreter. Zero python, zero cloud, zero telemetry. Every program runs purely on your processor inside an isolated Web Worker.</p>
+          <div class="feature-tag">100% Client-Side</div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          </div>
+          <h3>Multi-Tab Editor</h3>
+          <p>Multi-file tabs, custom syntax highlighting, bracket matching, autocomplete, line numbering, auto-indent, and unsaved file protection.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <h3>Pre-Flight Error Checking</h3>
+          <p>Semantic validation scans your variables and functions before running. Problems panel displays exact line and column numbers immediately.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+          <h3>Interactive Terminal</h3>
+          <p>Real-time stdout, prompt reader for <code>ask</code> statements, and an instant <strong>Stop</strong> button to break out of endless loops gracefully.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3>28 Standard Built-in Functions</h3>
+          <p>Slicing, sorting, math, string utilities, randomness, and array operations ready right out of the box with zero external packages needed.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9S3 16.97 3 12 7.03 3 12 3s9 4.03 9 9z"/></svg>
+          </div>
+          <h3>Completely Offline</h3>
+          <p>Falcon requires zero internet connection. No login accounts, no subscriptions, and your code never leaves your local computer.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <h3>Drafts &amp; File System</h3>
+          <p>Open, save, and rename native <code>.fal</code> source files. Automatic state persistence ensures your editor drafts are preserved across reboots.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <h3>Electron Desktop Power</h3>
+          <p>Native window menus, custom file dialogs, keyboard shortcuts, and smooth OS integration for macOS and Windows 10/11.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- LANGUAGE SECTION -->
+  <section class="language" id="language">
+    <div class="container">
+      <div class="lang-split">
+        <div class="lang-text">
+          <div class="section-label">Language Design</div>
+          <h2 class="section-title">English clarity.<br /><span class="gradient-text">Algorithmic power.</span></h2>
+          <p class="section-sub">Falcon syntax reads like a structured sentence, making algorithms and logic immediately obvious.</p>
+
+          <div class="lang-features">
+            <div class="lang-feature">
+              <div class="lf-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div>
+                <strong>Variables</strong>
+                <span><code>set count to 10</code></span>
+              </div>
+            </div>
+            <div class="lang-feature">
+              <div class="lf-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div>
+                <strong>Comparisons</strong>
+                <span><code>if x is greater than or equal to y</code></span>
+              </div>
+            </div>
+            <div class="lang-feature">
+              <div class="lf-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div>
+                <strong>Looping</strong>
+                <span><code>repeat 5 times</code> · <code>while</code> · <code>for each</code></span>
+              </div>
+            </div>
+            <div class="lang-feature">
+              <div class="lf-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div>
+                <strong>Functions &amp; Scope</strong>
+                <span><code>function add(a, b)</code> with full recursion</span>
+              </div>
+            </div>
+            <div class="lang-feature">
+              <div class="lf-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div>
+                <strong>Data Collections</strong>
+                <span>Native arrays with push, pop, sort, slice, join</span>
+              </div>
+            </div>
+            <div class="lang-feature">
+              <div class="lf-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div>
+                <strong>Interactive I/O</strong>
+                <span><code>ask "What is your goal?" into goal</code></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lang-code-wrap">
+          <div class="code-window">
+            <div class="code-titlebar">
+              <div class="window-controls">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <div class="code-filename"><span class="file-icon">⚡</span> fibonacci.fal</div>
+              <div class="run-indicator">Live Preview</div>
+            </div>
+            <pre class="code-body"><code><span class="c-cmt"># Recursive Fibonacci in Falcon</span>
+
+<span class="c-kw">function</span> <span class="c-fn">fib</span>(n)
+    <span class="c-kw">if</span> n <span class="c-op">is less than or equal to</span> <span class="c-num">1</span>
+        <span class="c-kw">return</span> n
+    <span class="c-kw">end</span>
+    <span class="c-kw">return</span> <span class="c-fn">fib</span>(n <span class="c-op">-</span> <span class="c-num">1</span>) <span class="c-op">+</span> <span class="c-fn">fib</span>(n <span class="c-op">-</span> <span class="c-num">2</span>)
+<span class="c-kw">end</span>
+
+<span class="c-kw">for each</span> i <span class="c-kw">in</span> <span class="c-fn">range</span>(<span class="c-num">8</span>)
+    <span class="c-kw">show</span> <span class="c-fn">fib</span>(i)
+<span class="c-kw">end</span></code></pre>
+            <div class="code-output">
+              <div class="output-header">
+                <span class="output-label">OUTPUT</span>
+                <span class="output-status">● Execution complete</span>
+              </div>
+              <div class="output-lines">
+                <span class="output-line">0  1  1  2  3  5  8  13</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section class="download" id="download">
+    <div class="container">
+      <div class="dl-bg">
+        <div class="dl-glow"></div>
+      </div>
+      <div class="dl-content">
+        <img src="icon.png" alt="Falcon IDE" class="dl-logo" />
+        <div class="section-label" style="text-align:center;">100% Free &amp; Open</div>
+        <h2 class="section-title" style="text-align:center;">Get Falcon for your platform</h2>
+        <p class="section-sub" style="text-align:center; max-width:540px; margin:0 auto 48px;">
+          Standalone desktop installer with everything included. Zero external runtime or configuration required.
+        </p>
+
+        <div class="dl-cards">
+
+          <!-- Apple Silicon -->
+          <div class="dl-card dl-card--featured">
+            <div class="dl-platform-icon">
+              <svg width="36" height="36" viewBox="0 0 814 1000" fill="currentColor"><path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-37.5-155.5-127.4C46.7 790.7 0 663 0 541.8c0-207.1 135.4-316.6 268.1-316.6 71 0 130.5 46.4 174.9 46.4 42.7 0 109.2-49 192.5-49 30.9 0 110.6 2.6 172.3 80.3zm-209.3-151.4c31.4-39.4 54.2-94.3 54.2-149.2 0-7.7-.6-15.4-1.9-21.8C578 24.1 509 57 463.7 111.3c-27.7 31.3-53.8 86.2-53.8 142 0 8.3 1.3 16.6 1.9 19.1 3.2.6 8.4 1.3 13.6 1.3 49.3 0 112.7-33.1 163-84.2z"/></svg>
+            </div>
+            <div class="dl-badge-featured">Apple Silicon (M1/M2/M3/M4) — v2.0</div>
+            <h3>macOS</h3>
+            <span class="dl-arch">ARM64 Native · v2.0 Voice Era</span>
+            <p>Optimized for Apple M-series architecture. Full Voice Agent Studio, microphone listening, tools &amp; AI Copilot.</p>
+            <div class="dl-meta">
+              <span>macOS 10.12+</span>
+              <span>~95 MB</span>
+              <span>.dmg</span>
+            </div>
+            <a href="downloads/Falcon%20IDE-1.0.0-arm64.dmg" class="btn btn-primary btn-download" download>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v13M6 10l6 6 6-6"/><path d="M3 20h18"/></svg>
+              Download for Apple Silicon (.dmg)
+            </a>
+          </div>
+
+          <!-- Intel Mac -->
+          <div class="dl-card">
+            <div class="dl-platform-icon">
+              <svg width="36" height="36" viewBox="0 0 814 1000" fill="currentColor"><path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-37.5-155.5-127.4C46.7 790.7 0 663 0 541.8c0-207.1 135.4-316.6 268.1-316.6 71 0 130.5 46.4 174.9 46.4 42.7 0 109.2-49 192.5-49 30.9 0 110.6 2.6 172.3 80.3zm-209.3-151.4c31.4-39.4 54.2-94.3 54.2-149.2 0-7.7-.6-15.4-1.9-21.8C578 24.1 509 57 463.7 111.3c-27.7 31.3-53.8 86.2-53.8 142 0 8.3 1.3 16.6 1.9 19.1 3.2.6 8.4 1.3 13.6 1.3 49.3 0 112.7-33.1 163-84.2z"/></svg>
+            </div>
+            <h3>macOS</h3>
+            <span class="dl-arch">Intel x64 · v2.0 Voice Era</span>
+            <p>Compatible with Intel-powered Macs running macOS Sierra 10.12+. Full Voice Agent Studio &amp; AI built-in.</p>
+            <div class="dl-meta">
+              <span>macOS 10.12+</span>
+              <span>~99 MB</span>
+              <span>.dmg</span>
+            </div>
+            <a href="downloads/Falcon%20IDE-1.0.0.dmg" class="btn btn-secondary btn-download" download>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v13M6 10l6 6 6-6"/><path d="M3 20h18"/></svg>
+              Download for Intel Mac (.dmg)
+            </a>
+          </div>
+
+          <!-- Windows -->
+          <div class="dl-card">
+            <div class="dl-platform-icon">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
+            </div>
+            <h3>Windows</h3>
+            <span class="dl-arch">x64 Setup · v2.0 Voice Era</span>
+            <p>Standard NSIS installer for Windows 10 and Windows 11 with desktop shortcut. Voice Agent Studio &amp; AI ready.</p>
+            <div class="dl-meta">
+              <span>Windows 10 / 11</span>
+              <span>~78 MB</span>
+              <span>.exe</span>
+            </div>
+            <a href="downloads/Falcon%20IDE%20Setup%201.0.0.exe" class="btn btn-secondary btn-download" download>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v13M6 10l6 6 6-6"/><path d="M3 20h18"/></svg>
+              Download for Windows (.exe)
+            </a>
+          </div>
+
+        </div>
+
+        <!-- macOS & Windows Security Note -->
+        <div class="dl-help-box">
+          <div class="dl-help-header">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <strong>Seeing "App is damaged and can't be opened" on macOS?</strong>
+          </div>
+          <p>
+            Because Falcon IDE is open-source and not signed with a $99/year Apple Developer certificate, macOS Gatekeeper blocks it with this standard message. <strong>Your file is not damaged.</strong>
+          </p>
+          <div class="dl-steps">
+            <div class="dl-step">
+              <span class="step-num">1</span>
+              <div>Drag <strong>Falcon IDE</strong> into your <strong>Applications</strong> folder from the DMG.</div>
+            </div>
+            <div class="dl-step">
+              <span class="step-num">2</span>
+              <div>
+                Open your Mac's <strong>Terminal</strong> and run this one-line command:
+                <div class="code-copy-row">
+                  <code>xattr -cr "/Applications/Falcon IDE.app"</code>
+                </div>
+                <div style="margin-top: 6px;">
+                  <em>Or simply download and double-click our <strong><a href="downloads/Install-Falcon-IDE.command" style="color: var(--accent); text-decoration: underline;" download>Install-Falcon-IDE.command (1-Click Fix)</a></strong></em>
+                </div>
+              </div>
+            </div>
+            <div class="dl-step">
+              <span class="step-num">3</span>
+              <div>Double-click <strong>Falcon IDE</strong> to open and run immediately!</div>
+            </div>
+          </div>
+          <p class="dl-subnote">
+            <em>(On Windows: If SmartScreen appears, click <strong>"More info"</strong> → <strong>"Run anyway"</strong>)</em>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREATOR -->
+  <section class="creator" id="creator">
+    <div class="container">
+      <div class="creator-inner">
+        <div class="creator-image-wrap">
+          <img src="harshil.jpg" alt="Harshil Zore" class="creator-photo" />
+          <div class="creator-ring"></div>
+          <div class="creator-ring creator-ring--2"></div>
+        </div>
+
+        <div class="creator-text">
+          <div class="section-label">The Origin Story</div>
+          <h2 class="creator-name">Harshil Zore</h2>
+          <p class="creator-role">Creator of Falcon &amp; Falcon IDE</p>
+          <p class="creator-bio">
+            Harshil engineered Falcon from the ground up — a modern programming language with natural English syntax built to dismantle unnecessary complexity in learning software development.
+          </p>
+          <p class="creator-bio">
+            Every component of Falcon — from the tokenizer and recursive-descent parser to the abstract syntax tree validator, runtime interpreter, desktop IDE, and VS Code extension — was designed and coded entirely by hand in pure JavaScript.
+          </p>
+          <div class="creator-tags">
+            <span class="ctag">🦅 Language Architect</span>
+            <span class="ctag">⚙️ Compiler &amp; Interpreter</span>
+            <span class="ctag">🖥️ IDE &amp; Tooling</span>
+          </div>
+          <a href="https://github.com/harshilzore007" target="_blank" class="btn btn-secondary creator-gh-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            Follow on GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-logo">
+        <img src="icon.png" alt="Falcon" class="nav-icon" />
+        <span>Falcon Language &amp; IDE</span>
+      </div>
+      <p class="footer-copy">Crafted by <a href="https://github.com/harshilzore007" target="_blank">Harshil Zore</a> · Open Source MIT License</p>
+      <div class="footer-links">
+        <a href="#why-falcon">Why Falcon</a>
+        <a href="#vscode-section">VS Code</a>
+        <a href="#download">Downloads</a>
+        <a href="https://github.com/harshilzore007" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

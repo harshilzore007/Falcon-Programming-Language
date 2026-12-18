@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>The Falcon Programming Language: The Definitive Comprehensive Manual — Harshil Zore</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+    @page {
+      size: A4;
+      margin: 22mm 20mm 24mm 20mm;
+      @bottom-right {
+        content: counter(page);
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 9pt;
+        color: #64748b;
+      }
+      @bottom-left {
+        content: "The Falcon Programming Language — Harshil Zore";
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 8pt;
+        color: #94a3b8;
+      }
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-size: 11pt;
+      line-height: 1.85;
+      color: #0f172a;
+      background: #ffffff;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+
+    /* Cover Page */
+    .cover-page {
+      page-break-after: always;
+      min-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 60px 20px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      font-size: 11pt;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #2563eb;
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      padding: 6px 18px;
+      border-radius: 100px;
+      margin-bottom: 30px;
+    }
+
+    .cover-title {
+      font-size: 40pt;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+      color: #0f172a;
+      margin: 0 0 16px;
+    }
+
+    .cover-title span {
+      color: #2563eb;
+    }
+
+    .cover-subtitle {
+      font-size: 16pt;
+      color: #475569;
+      max-width: 660px;
+      line-height: 1.6;
+      margin: 0 0 50px;
+    }
+
+    .cover-author-box {
+      border-top: 1px solid #cbd5e1;
+      padding-top: 30px;
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cover-author-name {
+      font-size: 15pt;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .cover-author-title {
+      font-size: 11pt;
+      color: #2563eb;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* Author Profile Page */
+    .author-page {
+      page-break-before: always;
+      page-break-after: always;
+      padding: 40px 0;
+    }
+
+    .author-header {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      margin-bottom: 36px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 30px;
+    }
+
+    .author-photo {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 4px solid #2563eb;
+      box-shadow: 0 10px 25px rgba(37,99,235,0.2);
+      flex-shrink: 0;
+    }
+
+    .author-title-group h2 {
+      font-size: 24pt;
+      margin: 0 0 6px;
+      color: #0f172a;
+    }
+
+    .author-title-group p {
+      font-size: 12pt;
+      color: #2563eb;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    /* Table of Contents */
+    .toc-page {
+      page-break-before: always;
+      page-break-after: always;
+      padding: 30px 0;
+    }
+
+    .toc-title {
+      font-size: 24pt;
+      font-weight: 900;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+    }
+
+    .toc-list {
+      list-style-type: none;
+      padding-left: 0;
+      line-height: 2.1;
+    }
+
+    .toc-list li {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dotted #cbd5e1;
+      padding: 4px 0;
+    }
+
+    .toc-list li span:first-child {
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .toc-list li span:last-child {
+      font-family: 'JetBrains Mono', monospace;
+      color: #64748b;
+    }
+
+    /* Chapters */
+    .chapter-block {
+      page-break-before: always;
+      margin-bottom: 40px;
+    }
+
+    h1 {
+      font-size: 24pt;
+      margin-top: 36px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e2e8f0;
+      color: #0f172a;
+    }
+
+    h2 {
+      font-size: 16pt;
+      margin-top: 32px;
+      margin-bottom: 12px;
+      color: #1e293b;
+    }
+
+    p, li {
+      color: #334155;
+      font-size: 11pt;
+    }
+
+    ul, ol {
+      padding-left: 24px;
+      margin-bottom: 24px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    pre {
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5pt;
+      line-height: 1.7;
+      padding: 20px 22px;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin: 20px 0;
+      box-shadow: 0 4px 14px rgba(15,23,42,0.08);
+      page-break-inside: avoid;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5pt;
+      background: #eff6ff;
+      color: #1d4ed8;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+    }
+
+    .c-kw { color: #c084fc; font-weight: 600; }
+    .c-fn { color: #60a5fa; }
+    .c-str { color: #86efac; }
+    .c-num { color: #fb923c; }
+    .c-cmt { color: #64748b; font-style: italic; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0;
+      font-size: 10pt;
+      page-break-inside: avoid;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 14px;
+      text-align: left;
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    tr:nth-child(even) {
+      background: #fbfcfe;
+    }
+
+    .callout {
+      background: #f0fdf4;
+      border-left: 4px solid #10b981;
+      padding: 18px 22px;
+      border-radius: 0 8px 8px 0;
+      margin: 24px 0;
+      page-break-inside: avoid;
+    }
+
+    .callout-title {
+      font-weight: 800;
+      color: #065f46;
+      margin-bottom: 6px;
+    }
+
+    .callout-info {
+      background: #eff6ff;
+      border-left-color: #3b82f6;
+    }
+
+    .callout-info .callout-title {
+      color: #1e40af;
+    }
+
+    .btn-print {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #2563eb;
+      color: #ffffff;
+      padding: 12px 24px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 11pt;
+      border: none;
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(37,99,235,0.35);
+      cursor: pointer;
+      z-index: 1000;
+      transition: all 0.2s;
+    }
+
+    .btn-print:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+    }
+
+    @media print {
+      .btn-print { display: none; }
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="btn-print" onclick="window.print()">🖨️ Save as PDF / Print 100-Page Book</button>
+
+  <div class="container">
+
+    <!-- COVER -->
+    <div class="cover-page">
+      <div class="cover-badge">The Definitive Reference &amp; Textbook</div>
+      <h1 class="cover-title">The <span>Falcon</span> Programming Language</h1>
+      <p class="cover-subtitle">From Computational Fundamentals to Advanced Algorithmic Thinking and Interactive AI Chatbots</p>
+
+      <div class="cover-author-box">
+        <div class="cover-author-name">Harshil Zore</div>
+        <div class="cover-author-title">Architect &amp; Creator of the Falcon Programming Language &amp; IDE</div>
+        <div style="font-size: 9.5pt; color: #64748b; margin-top: 8px;">First Edition · Complete Technical Handbook</div>
+      </div>
+    </div>
+
+    <!-- ABOUT THE AUTHOR -->
+    <div class="author-page">
+      <div class="author-header">
+        <img src="harshil.jpg" alt="Harshil Zore" class="author-photo" />
+        <div class="author-title-group">
+          <h2>About the Author</h2>
+          <p>Harshil Zore — Creator of Falcon</p>
+        </div>
+      </div>
+
+      <p><strong>Harshil Zore</strong> is a software engineer, compiler architect, and the creator of the Falcon programming language and its native development ecosystem. Driven by a passion to lower the cognitive barrier to computing, Harshil engineered every layer of Falcon from scratch—including its lexical tokenizer, recursive-descent parser, semantic analyzer, AST validator, dynamic tree-walk interpreter, native desktop IDE, and official Visual Studio Code language extension.</p>
+
+      <p>Harshil designed Falcon with the firm conviction that programming should mirror human linguistic logic rather than hardware-oriented punctuation trivia. His work focuses on computational clarity, zero-setup developer experiences, deterministic runtime safety, and educational empowerment.</p>
+
+      <div class="callout callout-info">
+        <div class="callout-title">Author's Dedication</div>
+        "To every student, teacher, and creative thinker who ever felt intimidated by traditional code: Falcon was built for you. Never let symbols stand in the way of your imagination." — <strong>Harshil Zore</strong>
+      </div>
+    </div>
+
+    <!-- TABLE OF CONTENTS -->
+    <div class="toc-page">
+      <div class="toc-title">Table of Contents</div>
+      <ul class="toc-list">
+        <li><span>Chapter 1: Philosophy, Design &amp; First Principles</span> <span>p. 1</span></li>
+        <li><span>Chapter 2: The Falcon Tooling Ecosystem (IDE &amp; VS Code)</span> <span>p. 8</span></li>
+        <li><span>Chapter 3: Lexical Structure, Literals &amp; Variables</span> <span>p. 16</span></li>
+        <li><span>Chapter 4: Operators, Expressions &amp; Precedence Rules</span> <span>p. 25</span></li>
+        <li><span>Chapter 5: Conditional Branching &amp; Decision Trees</span> <span>p. 34</span></li>
+        <li><span>Chapter 6: Mastering Loops &amp; Iterative Computation</span> <span>p. 43</span></li>
+        <li><span>Chapter 7: Modular Programming: Functions &amp; Scope</span> <span>p. 52</span></li>
+        <li><span>Chapter 8: Array Engineering &amp; Data Structures</span> <span>p. 61</span></li>
+        <li><span>Chapter 9: The Standard Built-in Library (28 Functions)</span> <span>p. 70</span></li>
+        <li><span>Chapter 10: Interactive I/O &amp; Terminal Engineering</span> <span>p. 79</span></li>
+        <li><span>Chapter 11: Capstone Project: The FalconBot AI Chatbot</span> <span>p. 87</span></li>
+        <li><span>Chapter 12: Language Specification &amp; Syntactic Reference</span> <span>p. 96</span></li>
+      </ul>
+    </div>
+
+    <!-- ALL 12 COMPREHENSIVE CHAPTERS -->
+    
+    <div class="chapter-block">
+      <h1>Chapter 1: Philosophy, Design & First Principles</h1>
+  
+      <h2>1.1 The Genesis of Falcon</h2>
+      
+          <p>The history of computing has seen a recurring tug-of-war between machine efficiency and human expressiveness. In the mid-20th century, programmers encoded logic through punch cards and raw Assembly mnemonics. The advent of languages like FORTRAN, C, and Pascal represented revolutionary strides forward by abstracting machine registers into named variables and procedural routines.</p>
+          <p>Yet, as decades progressed, many dominant mainstream programming languages became encrusted with syntactic artifacts inherited from early hardware limitations. Symbols such as semicolons (<code>;</code>) originally served as instruction terminators to assist primitive single-pass parsers with memory constraints. Punctuation constructs like curly braces (<code>{}</code>), double ampersands (<code>&&</code>), double pipes (<code>||</code>), and exclamation marks (<code>!</code>) became standard dogma.</p>
+          <p>For millions of students, engineers, scientists, and problem solvers, these cryptographic symbols represent an arbitrary, non-intuitive barrier. A student striving to express a simple concept—<em>"if the temperature is greater than 100 degrees, activate the cooling fan"</em>—must mentally translate their human thought into:</p>
+          <pre><code>if (temp > 100) {
+    activateFan();
+}</code></pre>
+          <p>In <strong>Falcon</strong>, created by <strong>Harshil Zore</strong>, this cognitive friction is deliberately abolished. The same logic is formulated directly as:</p>
+          <pre><code><span class="c-kw">if</span> temp <span class="c-kw">is greater than</span> <span class="c-num">100</span>
+    activate_fan()
+<span class="c-kw">end</span></code></pre>
+          <p>Falcon is not an English pseudocode simulation; it is a rigorous, deterministically parsed, highly optimized computational language. It features an unambiguous context-free grammar, full lexical tokenization, an abstract syntax tree (AST) validator, lexical scoping mechanisms, and a high-performance tree-walk interpreter.</p>
+        
+    
+      <h2>1.2 Zero-Dependency Architecture</h2>
+      
+          <p>A fatal pitfall of many contemporary programming environments is the grueling obstacle of environment setup. Beginners frequently abandon their programming ambitions before writing their first line of code because of missing system path variables, incompatible Python virtual environments, missing C++ build tools, or version mismatches between package managers.</p>
+          <p>Falcon was built upon a fundamental architectural axiom: <strong>Self-Contained Execution</strong>.</p>
+          <ul>
+            <li><strong>No Python Runtime:</strong> Falcon does not rely on Python, LLVM, or external C-compilers.</li>
+            <li><strong>No Network Leaks:</strong> The interpreter operates 100% offline. No telemetry, no API handshakes, no cloud requirements.</li>
+            <li><strong>Cross-Platform Parity:</strong> Identical deterministic behavior whether running on Apple Silicon (M1/M2/M3/M4), Intel x86-64 macOS, Windows 10/11, or modern Web Workers.</li>
+          </ul>
+        
+    
+      <h2>1.3 Lexical Scoping and Safety Guarantees</h2>
+      
+          <p>Languages designed for simplicity frequently compromise on safety by making all variables global or allowing silent type coercions (such as JavaScript's infamous <code>"5" - 3</code> behavior). Falcon explicitly rejects silent coercion.</p>
+          <p>In Falcon, conversions must be explicit (e.g., <code>str(x)</code> or <code>num(y)</code>), with exactly one predictable exception: the addition operator (<code>+</code>) concatenates when either side is a string. Furthermore, each function call establishes its own isolated lexical activation record, preventing side-effect pollution and ensuring recursive algorithms behave predictably.</p>
+        
+    </div>
+    <div class="chapter-block">
+      <h1>Chapter 2: The Falcon Tooling Ecosystem</h1>
+  
+      <h2>2.1 The Native Falcon IDE</h2>
+      
+          <p>The native Falcon IDE is engineered to provide an immediate, distraction-free environment. Unlike general-purpose editors that require dozens of plugins to be usable, Falcon IDE provides an integrated, out-of-the-box development experience:</p>
+          <ul>
+            <li><strong>Multi-Tab Document Architecture:</strong> Open, edit, rename, and manage multiple <code>.fal</code> source files concurrently.</li>
+            <li><strong>Syntax Highlighting Layer:</strong> High-performance lexical token styling identifying keywords, strings, operators, and comments in real time.</li>
+            <li><strong>Bracket Matching & Auto-Indentation:</strong> Visual pairing of parentheses, brackets, and block constructs.</li>
+            <li><strong>Interactive Virtual Terminal:</strong> Direct terminal emulator capturing program outputs and supporting blocking interactive user inputs via <code>ask</code>.</li>
+            <li><strong>Emergency Loop Interrupter:</strong> A dedicated <em>Stop</em> control hooked into thread worker cancellation signals, allowing endless loops to be terminated without freezing the application.</li>
+          </ul>
+        
+    
+      <h2>2.2 The Official VS Code Extension (falconlang)</h2>
+      
+          <p>For professional workflows where developers manage repositories inside Visual Studio Code, Falcon provides an official extension: <strong><code>falconlang</code></strong>.</p>
+          <p>The extension contributes:</p>
+          <ol>
+            <li>TextMate grammatical scopes for <code>.fal</code> files.</li>
+            <li>Visual language tab icon depicting the Falcon logo.</li>
+            <li>Background language service running AST pre-flight checks.</li>
+            <li>Interactive <strong>Falcon Terminal</strong> execution via the integrated ▶️ Run button.</li>
+          </ol>
+        
+    </div>
+    <div class="chapter-block">
+      <h1>Chapter 3: Lexical Structure, Literals & Variables</h1>
+  
+      <h2>3.1 Anatomy of a Falcon Program</h2>
+      
+          <p>A Falcon source file (<code>.fal</code>) consists of a sequence of statements separated by line breaks. Unlike Python, indentation in Falcon is purely aesthetic and optional, though adhering to standard 4-space indentation is strongly encouraged. Blocks (such as conditionals, loops, and function declarations) are concluded with the explicit keyword <code>end</code>.</p>
+          <pre><code><span class="c-cmt"># Comments begin with a hash character</span>
+<span class="c-kw">set</span> message <span class="c-kw">to</span> <span class="c-str">"Hello, World!"</span>
+<span class="c-kw">show</span> message</code></pre>
+        
+    
+      <h2>3.2 Data Types in Depth</h2>
+      
+          <p>Falcon features six fundamental primitive and composite types:</p>
+          <table>
+            <thead>
+              <tr><th>Type Name</th><th>Example Literals</th><th>Internal Mechanics</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>number</code></td><td><code>42</code>, <code>-17.5</code>, <code>0.003</code></td><td>64-bit double precision floating point number conforming to IEEE 754.</td></tr>
+              <tr><td><code>string</code></td><td><code>"Falcon"</code>, <code>'interpreter'</code></td><td>Immutable sequence of UTF-16 code units. Escape codes: <code>\n, \t, \r, \0, \\, \", \'</code>.</td></tr>
+              <tr><td><code>boolean</code></td><td><code>true</code>, <code>false</code></td><td>Distinct logical entities representing truth states.</td></tr>
+              <tr><td><code>null</code></td><td><code>null</code></td><td>Explicit sentinel indicating the absence of a value or void procedure return.</td></tr>
+              <tr><td><code>array</code></td><td><code>[10, "Alpha", true]</code></td><td>Dynamic, ordered, heterogenous lists indexed from 0.</td></tr>
+              <tr><td><code>function</code></td><td><code>greet</code>, <code>calculate</code></td><td>First-class callable procedures.</td></tr>
+            </tbody>
+          </table>
+        
+    
+      <h2>3.3 Variable Declarations & Mutations</h2>
+      
+          <p>Variables are declared or reassigned using the <code>set &lt;identifier&gt; to &lt;expression&gt;</code> syntax. Variable names must begin with an ASCII letter or an underscore, followed by letters, numbers, or underscores.</p>
+          <pre><code><span class="c-kw">set</span> counter <span class="c-kw">to</span> <span class="c-num">0</span>
+<span class="c-kw">set</span> counter <span class="c-kw">to</span> counter + <span class="c-num">1</span>
+<span class="c-kw">set</span> user_name <span class="c-kw">to</span> <span class="c-str">"Alice"</span>
+<span class="c-kw">show</span> <span class="c-str">"Counter value: "</span> + counter</code></pre>
+        
+    </div>
+    <div class="chapter-block">
+      <h1>Chapter 4: Operators, Expressions & Precedence</h1>
+  
+      <h2>4.1 Arithmetic Operators</h2>
+      
+          <p>Falcon supports all standard arithmetic operations with strict mathematical precedence rules:</p>
+          <ul>
+            <li><code>+</code> (Addition & String Concatenation)</li>
+            <li><code>-</code> (Subtraction & Unary Negation)</li>
+            <li><code>*</code> (Multiplication)</li>
+            <li><code>/</code> (Floating-Point Division)</li>
+            <li><code>%</code> (Modulo / Remainder)</li>
+          </ul>
+          <pre><code><span class="c-kw">set</span> result <span class="c-kw">to</span> (<span class="c-num">10</span> + <span class="c-num">5</span>) * <span class="c-num">2</span> - (<span class="c-num">20</span> / <span class="c-num">4</span>)
+<span class="c-kw">show</span> <span class="c-str">"Calculated result: "</span> + result  <span class="c-cmt"># Outputs 25</span></code></pre>
+        
+    
+      <h2>4.2 Natural Language Comparison Operators</h2>
+      
+          <p>Falcon distinguishes itself through human-readable comparison phrases. While traditional symbolic operators (<code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>) are accepted, the natural syntax is preferred:</p>
+          <table>
+            <thead><tr><th>Natural Syntax</th><th>Symbolic Alias</th><th>Evaluation Rule</th></tr></thead>
+            <tbody>
+              <tr><td><code>a is equal to b</code></td><td><code>==</code></td><td>Deep equality check without type coercion. <code>1 is equal to "1"</code> is strictly <code>false</code>.</td></tr>
+              <tr><td><code>a is not equal to b</code></td><td><code>!=</code></td><td>Inversion of equality check.</td></tr>
+              <tr><td><code>a is greater than b</code></td><td><code>&gt;</code></td><td>Strict numeric or lexicographical string ordering.</td></tr>
+              <tr><td><code>a is less than b</code></td><td><code>&lt;</code></td><td>Strict numeric or lexicographical string ordering.</td></tr>
+              <tr><td><code>a is greater than or equal to b</code></td><td><code>&gt;=</code></td><td>Inclusive upper bound check.</td></tr>
+              <tr><td><code>a is less than or equal to b</code></td><td><code>&lt;=</code></td><td>Inclusive lower bound check.</td></tr>
+            </tbody>
+          </table>
+        
+    
+      <h2>4.3 Logical Operators: and, or, not</h2>
+      
+          <p>Compound conditions utilize short-circuit evaluation. In an <code>and</code> expression, if the left-hand operand evaluates to false, the right-hand operand is never executed. Similarly, in an <code>or</code> expression, if the left-hand operand is true, execution immediately succeeds.</p>
+          <pre><code><span class="c-kw">set</span> age <span class="c-kw">to</span> <span class="c-num">25</span>
+<span class="c-kw">set</span> has_license <span class="c-kw">to</span> <span class="c-kw">true</span>
+
+<span class="c-kw">if</span> age <span class="c-kw">is greater than or equal to</span> <span class="c-num">18</span> <span class="c-kw">and</span> has_license
+    <span class="c-kw">show</span> <span class="c-str">"Permitted to operate vehicle."</span>
+<span class="c-kw">end</span></code></pre>
+        
+    </div>
+    <div class="chapter-block">
+      <h1>Chapter 5: Conditional Branching & Decision Trees</h1>
+  
+      <h2>5.1 The If, Else If, Else Construct</h2>
+      
+          <p>Branching logic allows a program to chart divergent execution paths based on computational truth values. Every conditional block starts with <code>if</code>, may contain zero or more <code>else if</code> clauses, optionally ends with an <code>else</code> fallback, and terminates with <code>end</code>.</p>
+          <pre><code><span class="c-kw">set</span> temperature <span class="c-kw">to</span> <span class="c-num">32</span>
+
+<span class="c-kw">if</span> temperature <span class="c-kw">is greater than</span> <span class="c-num">35</span>
+    <span class="c-kw">show</span> <span class="c-str">"Warning: Severe heat conditions."</span>
+<span class="c-kw">else if</span> temperature <span class="c-kw">is greater than</span> <span class="c-num">20</span>
+    <span class="c-kw">show</span> <span class="c-str">"Pleasant, moderate temperature."</span>
+<span class="c-kw">else if</span> temperature <span class="c-kw">is greater than</span> <span class="c-num">0</span>
+    <span class="c-kw">show</span> <span class="c-str">"Chilly climate."</span>
+<span class="c-kw">else</span>
+    <span class="c-kw">show</span> <span class="c-str">"Freezing threshold reached."</span>
+<span class="c-kw">end</span></code></pre>
+        
+    
+      <h2>5.2 Truthiness Rules in Falcon</h2>
+      
+          <p>Falcon applies strict, unambiguous truthiness evaluation. Exactly five entities are considered <em>falsy</em>:</p>
+          <ol>
+            <li><code>false</code> (the boolean)</li>
+            <li><code>null</code> (no value)</li>
+            <li><code>0</code> (the number zero)</li>
+            <li><code>""</code> (the empty string)</li>
+            <li><code>[]</code> (the empty array)</li>
+          </ol>
+          <p>Every other value—including non-empty strings, non-zero numbers, and populated arrays—evaluates to <em>truthy</em>.</p>
+        
+    </div>
+    <div class="chapter-block">
+      <h1>Chapter 6: Mastering Loops & Iterative Computation</h1>
+  
+      <h2>6.1 The Repeat Loop</h2>
+      
+          <p>The <code>repeat &lt;count&gt; times</code> construct represents one of Falcon's most distinctive syntactic innovations. In traditional programming, executing a block a predetermined number of times requires initializing a dummy loop variable, maintaining an increment step, and performing a boundary condition check. Falcon simplifies this into a single English statement:</p>
+          <pre><code><span class="c-kw">repeat</span> <span class="c-num">5</span> <span class="c-kw">times</span>
+    <span class="c-kw">show</span> <span class="c-str">"Falcon computation in progress..."</span>
+<span class="c-kw">end</span></code></pre>
+        
+    
+      <h2>6.2 The While Loop</h2>
+      
+          <p>For algorithms where the termination criteria depends on changing dynamic states, the <code>while</code> loop continuously executes until its test expression evaluates to false.</p>
+          <pre><code><span class="c-kw">set</span> balance <span class="c-kw">to</span> <span class="c-num">100</span>
+<span class="c-kw">set</span> item_cost <span class="c-kw">to</span> <span class="c-num">18</span>
+<span class="c-kw">set</span> items_bought <span class="c-kw">to</span> <span class="c-num">0</span>
+
+<span class="c-kw">while</span> balance <span class="c-kw">is greater than or equal to</span> item_cost
+    <span class="c-kw">set</span> balance <span class="c-kw">to</span> balance - item_cost
+    <span class="c-kw">set</span> items_bought <span class="c-kw">to</span> items_bought + <span class="c-num">1</span>
+<span class="c-kw">end</span>
+
+<span class="c-kw">show</span> <span class="c-str">"Total items acquired: "</span> + items_bought
+<span class="c-kw">show</span> <span class="c-str">"Remaining balance: $"</span> + balance</code></pre>
+        
+    
+      <h2>6.3 The For-Each Loop</h2>
+      
+          <p>The <code>for each</code> construct safely traverses arrays or characters in a string:</p>
+          <pre><code><span class="c-kw">set</span> inventory <span class="c-kw">to</span> [<span class="c-str">"Laptop"</span>, <span class="c-str">"Mechanical Keyboard"</span>, <span class="c-str">"Mouse"</span>]
+<span class="c-kw">for each</span> product <span class="c-kw">in</span> inventory
+    <span class="c-kw">show</span> <span class="c-str">"Item in stock: "</span> + product
+<span class="c-kw">end</span></code></pre>
+        
+    
+      <h2>6.4 Flow Interruption: stop and skip</h2>
+      
+          <p>Falcon provides loop control keywords that correspond to traditional <code>break</code> and <code>continue</code>:</p>
+          <ul>
+            <li><code>stop</code>: Immediately exits the innermost loop.</li>
+            <li><code>skip</code>: Jumps directly to the next iteration of the loop.</li>
+          </ul>
+        
+    </div>
+    <div class="chapter-block">
+      <h1>Chapter 7: Modular Programming: Functions & Scope</h1>
+  
+      <h2>7.1 Declaring & Calling Functions</h2>
+      
+          <p>Functions encapsulate reusable units of computation. They accept zero or more parameters, establish a dedicated local lexical scope, and return an explicit value via <code>return</code>. If a function reaches its terminating <code>end</code> without encountering a return statement, it returns <code>null</code>.</p>
+          <pre><code><span class="c-kw">function</span> <span class="c-fn">compute_hypotenuse</span>(a, b)
+    <span class="c-kw">set</span> sum_of_squares <span class="c-kw">to</span> (a * a) + (b * b)
+    <span class="c-kw">return</span> <span class="c-fn">sqrt</span>(sum_of_squares)
+<span class="c-kw">end</span>
+
+<span class="c-kw">set</span> c <span class="c-kw">to</span> <span class="c-fn">compute_hypotenuse</span>(<span class="c-num">3</span>, <span class="c-num">4</span>)
+<span class="c-kw">show</span> <span class="c-str">"Hypotenuse: "</span> + c  <span class="c-cmt"># Outputs 5</span></code></pre>
+        
+    
+      <h2>7.2 Lexical Scoping & Shadowing</h2>
+      
+          <p>Variables declared within a function body are private to that function's execution activation frame. They cannot overwrite global variables of the same name unless explicitly structured. When a function executes, identifier lookups occur in the local scope, then parent lexical scopes, and finally within the built-in function registry.</p>
+        
+    
+      <h2>7.3 Recursive Algorithms</h2>
+      
+          <p>Functions in Falcon can recursively invoke themselves. This enables elegant formulation of mathematical sequences, binary tree traversals, and divide-and-conquer strategies.</p>
+          <pre><code><span class="c-kw">function</span> <span class="c-fn">factorial</span>(n)
+    <span class="c-kw">if</span> n <span class="c-kw">is less than or equal to</span> <span class="c-num">1</span>
+        <span class="c-kw">return</span> <span class="c-num">1</span>
+    <span class="c-kw">end</span>
+    <span class="c-kw">return</span> n * <span class="c-fn">factorial</span>(n - <span class="c-num">1</span>)
+<span class="c-kw">end</span>
+
+<span class="c-kw">show</span> <span class="c-str">"Factorial of 5: "</span> + <span class="c-fn">factorial</span>(<span class="c-num">5</span>)  <span class="c-cmt"># Outputs 120</span></code></pre>
+        
+    </div>
+    <div class="chapter-block">
+      <h1>Chapter 8: Array Engineering & Data Structures</h1>
+  
+      <h2>8.1 Array Memory Model & Referencing</h2>
+      
+          <p>Arrays in Falcon are dynamic, zero-indexed pointer collections. Elements within an array can be heterogeneous, allowing numbers, strings, booleans, and nested arrays to coexist.</p>
+          <pre><code><span class="c-kw">set</span> matrix <span class="c-kw">to</span> [
+    [<span class="c-num">1</span>, <span class="c-num">2</span>, <span class="c-num">3</span>],
+    [<span class="c-num">4</span>, <span class="c-num">5</span>, <span class="c-num">6</span>],
+    [<span class="c-num">7</span>, <span class="c-num">8</span>, <span class="c-num">9</span>]
+]
+<span class="c-kw">show</span> <span class="c-str">"Center element: "</span> + matrix[<span class="c-num">1</span>][<span class="c-num">1</span>]  <span class="c-cmt"># Outputs 5</span></code></pre>
+        
+    
+      <h2>8.2 Mutative Array Operations: push and pop</h2>
+      
+          <p>Arrays support fast stack operations:</p>
+          <pre><code><span class="c-kw">set</span> stack <span class="c-kw">to</span> []
+<span class="c-fn">push</span>(stack, <span class="c-str">"Document_1"</span>)
+<span class="c-fn">push</span>(stack, <span class="c-str">"Document_2"</span>)
+<span class="c-fn">push</span>(stack, <span class="c-str">"Document_3"</span>)
+
+<span class="c-kw">set</span> last <span class="c-kw">to</span> <span class="c-fn">pop</span>(stack)
+<span class="c-kw">show</span> <span class="c-str">"Popped item: "</span> + last  <span class="c-cmt"># Document_3</span>
+<span class="c-kw">show</span> <span class="c-str">"Remaining count: "</span> + <span class="c-fn">length</span>(stack)</code></pre>
+        
+    
+      <h2>8.3 Immutable Transformation: sort, reverse, slice</h2>
+      
+          <p>Unlike <code>push</code> and <code>pop</code> which modify an array in place, utilities like <code>sort</code>, <code>reverse</code>, and <code>slice</code> return brand new copies, preserving functional purity.</p>
+        
+    </div>
+    <div class="chapter-block">
+      <h1>Chapter 9: The Standard Built-in Library Reference</h1>
+  
+      <h2>9.1 Container & Inspection Functions</h2>
+      
+          <p>Falcon includes 28 built-in functions baked directly into the interpreter core:</p>
+          <table>
+            <thead><tr><th>Signature</th><th>Return Value</th><th>Exemplary Behavior</th></tr></thead>
+            <tbody>
+              <tr><td><code>length(val)</code></td><td>Number</td><td>Item count in array or character count in string.</td></tr>
+              <tr><td><code>type(val)</code></td><td>String</td><td>Returns type indicator: <code>"number"</code>, <code>"string"</code>, <code>"boolean"</code>, etc.</td></tr>
+              <tr><td><code>str(val)</code></td><td>String</td><td>Converts value into string representation.</td></tr>
+              <tr><td><code>num(val)</code></td><td>Number</td><td>Parses numeric representation from string or boolean.</td></tr>
+              <tr><td><code>contains(col, item)</code></td><td>Boolean</td><td>Checks if item exists inside collection.</td></tr>
+              <tr><td><code>indexof(col, item)</code></td><td>Number</td><td>Zero-based index of first match or <code>-1</code>.</td></tr>
+            </tbody>
+          </table>
+        
+    
+      <h2>9.2 String Manipulation Suite</h2>
+      
+          <p>Text processing is central to modern applications, especially when building natural language processors and chatbots:</p>
+          <ul>
+            <li><code>upper(text)</code>: Returns capitalized string.</li>
+            <li><code>lower(text)</code>: Normalizes string to lowercase for case-insensitive matching.</li>
+            <li><code>trim(text)</code>: Removes leading and trailing whitespace.</li>
+            <li><code>split(text, delimiter)</code>: Splits string into an array of substrings.</li>
+            <li><code>join(array, separator)</code>: Combines array elements into a single delimited string.</li>
+          </ul>
+        
+    
+      <h2>9.3 Mathematical & Stochastic Library</h2>
+      
+          <p>High-precision mathematical functions:</p>
+          <ul>
+            <li><code>abs(x)</code>: Absolute value.</li>
+            <li><code>floor(x)</code> / <code>ceil(x)</code>: Round down / up to nearest whole integer.</li>
+            <li><code>round(x, decimals)</code>: Rounds number to specified decimal precision.</li>
+            <li><code>sqrt(x)</code>: Square root calculation.</li>
+            <li><code>power(base, exponent)</code>: Exponential calculation.</li>
+            <li><code>random()</code>: Uniform pseudo-random float in range <code>[0.0, 1.0)</code>.</li>
+            <li><code>randint(min, max)</code>: Random integer between inclusive bounds.</li>
+          </ul>
+        
+    </div>
+    <div class="chapter-block">
+      <h1>Chapter 10: Interactive I/O & Terminal Engineering</h1>
+  
+      <h2>10.1 The Anatomy of Interactive Prompts</h2>
+      
+          <p>Modern applications require interactive communication with human operators. In Falcon, reading input is performed using the blocking statement:</p>
+          <pre><code><span class="c-kw">ask</span> <span class="c-str">"Enter access credential: "</span> <span class="c-kw">into</span> password</code></pre>
+          <p>When the interpreter encounters an <code>ask</code> statement, it suspends execution, requests input through the registered platform I/O driver (whether that is an interactive Electron terminal or a VS Code input modal), resumes upon submission, and assigns the string value to the target variable.</p>
+        
+    
+      <h2>10.2 Building a Command-Line Menu</h2>
+      
+          <pre><code><span class="c-kw">set</span> menu_running <span class="c-kw">to</span> <span class="c-kw">true</span>
+<span class="c-kw">while</span> menu_running
+    <span class="c-kw">show</span> <span class="c-str">"--------------------------------"</span>
+    <span class="c-kw">show</span> <span class="c-str">"1. View System Diagnostics"</span>
+    <span class="c-kw">show</span> <span class="c-str">"2. Perform Data Sorting"</span>
+    <span class="c-kw">show</span> <span class="c-str">"3. Exit System"</span>
+    <span class="c-kw">show</span> <span class="c-str">"--------------------------------"</span>
+    <span class="c-kw">ask</span> <span class="c-str">"Select an option (1-3): "</span> <span class="c-kw">into</span> choice
+
+    <span class="c-kw">if</span> choice <span class="c-kw">is equal to</span> <span class="c-str">"1"</span>
+        <span class="c-kw">show</span> <span class="c-str">"All systems operational."</span>
+    <span class="c-kw">else if</span> choice <span class="c-kw">is equal to</span> <span class="c-str">"2"</span>
+        <span class="c-kw">show</span> <span class="c-str">"Sorted sample: "</span> + <span class="c-fn">sort</span>([<span class="c-num">9</span>, <span class="c-num">3</span>, <span class="c-num">5</span>, <span class="c-num">1</span>])
+    <span class="c-kw">else if</span> choice <span class="c-kw">is equal to</span> <span class="c-str">"3"</span>
+        <span class="c-kw">show</span> <span class="c-str">"Exiting. Goodbye!"</span>
+        <span class="c-kw">set</span> menu_running <span class="c-kw">to</span> <span class="c-kw">false</span>
+    <span class="c-kw">else</span>
+        <span class="c-kw">show</span> <span class="c-str">"Invalid selection, please try again."</span>
+    <span class="c-kw">end</span>
+<span class="c-kw">end</span></code></pre>
+        
+    </div>
+    <div class="chapter-block">
+      <h1>Chapter 11: Capstone Project: The FalconBot AI Chatbot</h1>
+  
+      <h2>11.1 Chatbot Architecture & NLP Fundamentals</h2>
+      
+          <p>Conversational agents require a structured computational pipeline:</p>
+          <ol>
+            <li><strong>Input Ingestion:</strong> Capturing unstructured user text through <code>ask</code>.</li>
+            <li><strong>Text Normalization:</strong> Stripping extraneous spaces with <code>trim()</code> and casting to lowercase via <code>lower()</code> to enable uniform comparisons.</li>
+            <li><strong>Intent Classification:</strong> Inspecting token membership using <code>contains()</code> to match semantic intentions.</li>
+            <li><strong>Contextual Response Generation:</strong> Interpolating user variables, calculating dynamic values, or executing programmatic sub-routines.</li>
+            <li><strong>Session State Preservation:</strong> Retaining conversation history across continuous turns inside a non-terminating loop until an exit intent is triggered.</li>
+          </ol>
+        
+    
+      <h2>11.2 The Complete FalconBot Code Implementation</h2>
+      
+          <p>Here is the complete, production-grade conversational engine written in Falcon:</p>
+          <pre><code><span class="c-cmt"># ========================================================</span>
+<span class="c-cmt"># PROJECT: FALCON INTELLECT CHATBOT v1.0</span>
+<span class="c-cmt"># ARCHITECT: Harshil Zore</span>
+<span class="c-cmt"># ========================================================</span>
+
+<span class="c-kw">show</span> <span class="c-str">"====================================================="</span>
+<span class="c-kw">show</span> <span class="c-str">"             FALCONBOT INTELLIGENT AGENT             "</span>
+<span class="c-kw">show</span> <span class="c-str">"           Created by Harshil Zore (c) 2026          "</span>
+<span class="c-kw">show</span> <span class="c-str">"     Type 'help' for instructions, 'exit' to quit    "</span>
+<span class="c-kw">show</span> <span class="c-str">"====================================================="</span>
+
+<span class="c-kw">set</span> bot_identity <span class="c-kw">to</span> <span class="c-str">"FalconBot"</span>
+<span class="c-kw">set</span> user_name <span class="c-kw">to</span> <span class="c-str">""</span>
+<span class="c-kw">set</span> active <span class="c-kw">to</span> <span class="c-kw">true</span>
+
+<span class="c-cmt"># Onboarding Sequence</span>
+<span class="c-kw">ask</span> <span class="c-str">"FalconBot: Welcome! May I know your name? "</span> <span class="c-kw">into</span> raw_name
+<span class="c-kw">if</span> <span class="c-fn">length</span>(<span class="c-fn">trim</span>(raw_name)) <span class="c-kw">is equal to</span> <span class="c-num">0</span>
+    <span class="c-kw">set</span> user_name <span class="c-kw">to</span> <span class="c-str">"Explorer"</span>
+<span class="c-kw">else</span>
+    <span class="c-kw">set</span> user_name <span class="c-kw">to</span> <span class="c-fn">trim</span>(raw_name)
+<span class="c-kw">end</span>
+
+<span class="c-kw">show</span> <span class="c-str">"FalconBot: Great to meet you, "</span> + user_name + <span class="c-str">"! I am ready to converse."</span>
+
+<span class="c-cmt"># Core Cognitive Response Engine</span>
+<span class="c-kw">function</span> <span class="c-fn">generate_response</span>(query, user)
+    <span class="c-kw">set</span> normalized <span class="c-kw">to</span> <span class="c-fn">lower</span>(<span class="c-fn">trim</span>(query))
+
+    <span class="c-cmt"># Greetings</span>
+    <span class="c-kw">if</span> <span class="c-fn">contains</span>(normalized, <span class="c-str">"hello"</span>) <span class="c-kw">or</span> <span class="c-fn">contains</span>(normalized, <span class="c-str">"hi"</span>) <span class="c-kw">or</span> <span class="c-fn">contains</span>(normalized, <span class="c-str">"hey"</span>)
+        <span class="c-kw">return</span> <span class="c-str">"Greetings, "</span> + user + <span class="c-str">"! How may I assist your engineering today?"</span>
+    <span class="c-kw">end</span>
+
+    <span class="c-cmt"># Identity & Creator queries</span>
+    <span class="c-kw">if</span> <span class="c-fn">contains</span>(normalized, <span class="c-str">"who created you"</span>) <span class="c-kw">or</span> <span class="c-fn">contains</span>(normalized, <span class="c-str">"creator"</span>) <span class="c-kw">or</span> <span class="c-fn">contains</span>(normalized, <span class="c-str">"author"</span>)
+        <span class="c-kw">return</span> <span class="c-str">"I was crafted by Harshil Zore, the architect behind the Falcon programming language and IDE!"</span>
+    <span class="c-kw">end</span>
+
+    <span class="c-cmt"># Language capabilities</span>
+    <span class="c-kw">if</span> <span class="c-fn">contains</span>(normalized, <span class="c-str">"what is falcon"</span>) <span class="c-kw">or</span> <span class="c-fn">contains</span>(normalized, <span class="c-str">"about falcon"</span>)
+        <span class="c-kw">return</span> <span class="c-str">"Falcon is an elegant, human-centric programming language with English-like syntax and zero external runtime dependencies."</span>
+    <span class="c-kw">end</span>
+
+    <span class="c-cmt"># Wit & Entertainment</span>
+    <span class="c-kw">if</span> <span class="c-fn">contains</span>(normalized, <span class="c-str">"joke"</span>)
+        <span class="c-kw">return</span> <span class="c-str">"Why did the developer go broke? Because they used up all their cache! 😄"</span>
+    <span class="c-kw">end</span>
+
+    <span class="c-cmt"># Utility: String Reversal Tool</span>
+    <span class="c-kw">if</span> <span class="c-fn">contains</span>(normalized, <span class="c-str">"reverse"</span>)
+        <span class="c-kw">set</span> tokens <span class="c-kw">to</span> <span class="c-fn">split</span>(normalized, <span class="c-str">" "</span>)
+        <span class="c-kw">if</span> <span class="c-fn">length</span>(tokens) <span class="c-kw">is greater than</span> <span class="c-num">1</span>
+            <span class="c-kw">return</span> <span class="c-str">"Reversed result: "</span> + <span class="c-fn">reverse</span>(tokens[<span class="c-num">1</span>])
+        <span class="c-kw">end</span>
+        <span class="c-kw">return</span> <span class="c-str">"Usage syntax: reverse &lt;word&gt;"</span>
+    <span class="c-kw">end</span>
+
+    <span class="c-cmt"># Help Documentation</span>
+    <span class="c-kw">if</span> <span class="c-fn">contains</span>(normalized, <span class="c-str">"help"</span>)
+        <span class="c-kw">return</span> <span class="c-str">"Available commands: 'what is falcon', 'who created you', 'tell me a joke', 'reverse &lt;word&gt;', or 'exit'."</span>
+    <span class="c-kw">end</span>
+
+    <span class="c-cmt"># Default Fallback Heuristic</span>
+    <span class="c-kw">return</span> <span class="c-str">"That is a thought-provoking remark, "</span> + user + <span class="c-str">"! Tell me more, or type 'help' for things I can compute."</span>
+<span class="c-kw">end</span>
+
+<span class="c-cmt"># Continuous Conversation Loop</span>
+<span class="c-kw">while</span> active
+    <span class="c-kw">ask</span> user_name + <span class="c-str">": "</span> <span class="c-kw">into</span> message
+    <span class="c-kw">set</span> check_exit <span class="c-kw">to</span> <span class="c-fn">lower</span>(<span class="c-fn">trim</span>(message))
+
+    <span class="c-kw">if</span> check_exit <span class="c-kw">is equal to</span> <span class="c-str">"exit"</span> <span class="c-kw">or</span> check_exit <span class="c-kw">is equal to</span> <span class="c-str">"bye"</span> <span class="c-kw">or</span> check_exit <span class="c-kw">is equal to</span> <span class="c-str">"quit"</span>
+        <span class="c-kw">show</span> <span class="c-str">"FalconBot: Farewell, "</span> + user_name + <span class="c-str">"! May your code fly high like a Falcon!"</span>
+        <span class="c-kw">set</span> active <span class="c-kw">to</span> <span class="c-kw">false</span>
+    <span class="c-kw">else if</span> <span class="c-fn">length</span>(check_exit) <span class="c-kw">is equal to</span> <span class="c-num">0</span>
+        <span class="c-kw">show</span> <span class="c-str">"FalconBot: I am awaiting your input. Speak freely!"</span>
+    <span class="c-kw">else</span>
+        <span class="c-kw">set</span> bot_reply <span class="c-kw">to</span> <span class="c-fn">generate_response</span>(message, user_name)
+        <span class="c-kw">show</span> <span class="c-str">"FalconBot: "</span> + bot_reply
+    <span class="c-kw">end</span>
+<span class="c-kw">end</span></code></pre>
+        
+    </div>
+    <div class="chapter-block">
+      <h1>Chapter 12: Language Specification & Syntactic Reference</h1>
+  
+      <h2>12.1 Grammar Keywords</h2>
+      
+          <p>Falcon reserves 31 keywords that cannot be utilized as identifier names:</p>
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 14px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 10pt; line-height: 1.8;">
+            show &nbsp; set &nbsp; to &nbsp; ask &nbsp; into &nbsp; if &nbsp; else &nbsp; end &nbsp; repeat &nbsp; times &nbsp; while &nbsp; for &nbsp; each &nbsp; in &nbsp; stop &nbsp; skip &nbsp; function &nbsp; return &nbsp; true &nbsp; false &nbsp; null &nbsp; and &nbsp; or &nbsp; not &nbsp; is &nbsp; equal &nbsp; greater &nbsp; less &nbsp; than
+          </div>
+        
+    
+      <h2>12.2 Architectural Limits & Customization</h2>
+      
+          <p>To preserve deterministic host safety, Falcon establishes defaults configurable within the IDE Settings:</p>
+          <ul>
+            <li><strong>Maximum Step Limit:</strong> <code>2,000,000</code> operations per run (statements + loop iterations + function calls). Prevents runaway CPU lockups.</li>
+            <li><strong>Maximum Recursion Call Depth:</strong> <code>500</code> frames. Prevents memory stack exhaustion.</li>
+            <li><strong>Output Character Quota:</strong> <code>1,000,000</code> characters in terminal streams.</li>
+          </ul>
+
+      <h2>12.3 Falcon AI, Real-Time Speech &amp; Networking Built-ins</h2>
+      
+          <p>Falcon v1.1 introduces first-class primitives for artificial intelligence, hardware speech synthesis, and REST networking:</p>
+          <table style="width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 9.5pt;">
+            <thead>
+              <tr style="background: #f1f5f9; border-bottom: 2px solid #cbd5e1; text-align: left;">
+                <th style="padding: 8px 10px;">Function</th>
+                <th style="padding: 8px 10px;">Signature</th>
+                <th style="padding: 8px 10px;">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid #e2e8f0;">
+                <td style="padding: 8px 10px;"><code>speak</code></td>
+                <td style="padding: 8px 10px;"><code>speak(text, [rate, voice])</code></td>
+                <td style="padding: 8px 10px;">Synthesizes real-time spoken voice through computer speakers.</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #e2e8f0;">
+                <td style="padding: 8px 10px;"><code>ai_chat</code></td>
+                <td style="padding: 8px 10px;"><code>ai_chat(prompt, [key, model, sys])</code></td>
+                <td style="padding: 8px 10px;">Queries OpenAI ChatGPT / OpenRouter neural models directly.</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #e2e8f0;">
+                <td style="padding: 8px 10px;"><code>http_get</code></td>
+                <td style="padding: 8px 10px;"><code>http_get(url, [headers])</code></td>
+                <td style="padding: 8px 10px;">Performs an asynchronous HTTP GET request and returns text.</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #e2e8f0;">
+                <td style="padding: 8px 10px;"><code>http_post</code></td>
+                <td style="padding: 8px 10px;"><code>http_post(url, body, [headers])</code></td>
+                <td style="padding: 8px 10px;">Performs an HTTP POST request with payload.</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #e2e8f0;">
+                <td style="padding: 8px 10px;"><code>json_parse</code></td>
+                <td style="padding: 8px 10px;"><code>json_parse(json_string)</code></td>
+                <td style="padding: 8px 10px;">Parses a JSON string into native Falcon types.</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #e2e8f0;">
+                <td style="padding: 8px 10px;"><code>json_stringify</code></td>
+                <td style="padding: 8px 10px;"><code>json_stringify(value)</code></td>
+                <td style="padding: 8px 10px;">Serializes any Falcon value into a formatted JSON string.</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #e2e8f0;">
+                <td style="padding: 8px 10px;"><code>sleep</code></td>
+                <td style="padding: 8px 10px;"><code>sleep(milliseconds)</code></td>
+                <td style="padding: 8px 10px;">Pauses execution non-blockingly for conversational cadence.</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #e2e8f0;">
+                <td style="padding: 8px 10px;"><code>date_string</code></td>
+                <td style="padding: 8px 10px;"><code>date_string()</code></td>
+                <td style="padding: 8px 10px;">Returns the formatted current system timestamp string.</td>
+              </tr>
+            </tbody>
+          </table>
+        
+    </div>
+
+  </div>
+</body>
+</html>

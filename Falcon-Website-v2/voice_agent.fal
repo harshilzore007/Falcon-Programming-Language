@@ -1,0 +1,32 @@
+# ==========================================================
+#         FALCON v2.0 — NATIVE VOICE AGENT STUDIO
+#   Full-Duplex Speech, Tools, Memory & Intent Routing
+# ==========================================================
+
+function check_weather(city)
+    return "In " + city + ", skies are clear and 24 degrees Celsius."
+end
+
+function add_numbers(a, b)
+    return str(a) + " plus " + str(b) + " equals " + str(a + b) + "."
+end
+
+agent Nova
+    persona "You are Nova, a responsive AI Voice Agent engineered in Falcon."
+    voice "default" at 1.0
+    memory 12
+    greeting "Hello! I am Nova, your Falcon Voice Agent. Say 'weather in Tokyo', 'my name is ...', or ask me to add numbers!"
+    tool check_weather "Get current weather conditions for a city"
+    tool add_numbers "Add two numbers together"
+
+    on "weather in *" into city
+        say check_weather(city)
+    end
+
+    on ["bye", "exit", "quit", "stop", "20"]
+        say "Goodbye! Voice Agent Nova signing off."
+        stop
+    end
+end
+
+run agent Nova

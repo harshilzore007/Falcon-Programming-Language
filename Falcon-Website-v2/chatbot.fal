@@ -1,0 +1,79 @@
+# Chatbot project in Falcon (chatbot.fal)
+# Author: Harshil Zore
+
+show "==========================================="
+show "       WELCOME TO FALCON CHATBOT v1.0      "
+show "   Type 'bye' or 'exit' to end conversation"
+show "==========================================="
+
+set bot_name to "FalconBot"
+set user_name to ""
+set is_active to true
+
+# Ask the user's name first
+ask "FalconBot: What is your name? " into user_name
+if length(trim(user_name)) is equal to 0
+    set user_name to "Friend"
+end
+
+show "FalconBot: Wonderful to meet you, " + user_name + "!"
+show "FalconBot: I can answer questions about Falcon, calculate math, tell jokes, and chat."
+
+# Knowledge Base & Responses
+function get_response(msg, username)
+    set clean to lower(trim(msg))
+
+    if contains(clean, "hello") or contains(clean, "hi") or contains(clean, "hey")
+        return "Hello " + username + "! How is your day going?"
+    end
+
+    if contains(clean, "how are you")
+        return "I am operating at maximum efficiency! How about you?"
+    end
+
+    if contains(clean, "who created you") or contains(clean, "creator") or contains(clean, "author")
+        return "I was created by Harshil Zore, the architect of the Falcon programming language!"
+    end
+
+    if contains(clean, "what is falcon") or contains(clean, "about falcon")
+        return "Falcon is a modern, human-centric programming language with English-like syntax designed to make coding natural and fun!"
+    end
+
+    if contains(clean, "joke")
+        return "Why do programmers prefer dark mode? Because light attracts bugs! 😄"
+    end
+
+    if contains(clean, "time") or contains(clean, "clock")
+        return "Time is a continuous dimension, but for you and me, the best time to code Falcon is right now!"
+    end
+
+    if contains(clean, "help")
+        return "You can ask me: 'who created you', 'what is falcon', 'tell me a joke', 'reverse <word>', or just chat!"
+    end
+
+    if contains(clean, "reverse")
+        set parts to split(clean, " ")
+        if length(parts) is greater than 1
+            return "Reversed word: " + reverse(parts[1])
+        end
+        return "Please specify a word to reverse, like: reverse falcon"
+    end
+
+    return "That's intriguing! Tell me more about that, or ask me about Falcon!"
+end
+
+# Main Interactive Conversation Loop
+while is_active
+    ask user_name + ": " into user_msg
+    set check_msg to lower(trim(user_msg))
+
+    if check_msg is equal to "bye" or check_msg is equal to "exit" or check_msg is equal to "quit"
+        show "FalconBot: Goodbye " + user_name + "! Keep building awesome things in Falcon!"
+        set is_active to false
+    else if length(check_msg) is equal to 0
+        show "FalconBot: Please say something, I'm listening!"
+    else
+        set bot_reply to get_response(user_msg, user_name)
+        show "FalconBot: " + bot_reply
+    end
+end

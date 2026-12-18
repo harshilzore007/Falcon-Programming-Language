@@ -1,0 +1,57 @@
+# AI ChatGPT Real-Time Assistant in Falcon
+# Author: Harshil Zore
+
+show "=========================================================="
+show "          FALCON AI CHATGPT REAL-TIME ASSISTANT          "
+show "   Powered by Falcon Built-in AI Engine & Speech Voice    "
+show "=========================================================="
+
+# Replace with your OpenAI or OpenRouter API key (or test with your free key)
+set api_key to "sk-test-demo"
+
+# Check if user wants to use voice
+show "Falcon AI: Voice speech output is ENABLED by default."
+speak("Welcome to Falcon AI. I am your intelligent assistant.", 1.0)
+
+set chat_running to true
+
+while chat_running
+    ask "You: " into user_query
+    set check_query to lower(trim(user_query))
+
+    if check_query is equal to "exit" or check_query is equal to "quit" or check_query is equal to "bye"
+        show "Falcon AI: Goodbye! Have a fantastic day!"
+        speak("Goodbye! Have a fantastic day!", 1.0)
+        set chat_running to false
+    else if length(check_query) is equal to 0
+        show "Falcon AI: I'm listening, please ask a question!"
+        set chat_running to false
+    else if check_query is equal to "20"
+        show "Falcon AI: Goodbye!"
+        set chat_running to false
+    else
+        show "Falcon AI: [Thinking in real-time...]"
+        
+        # When api_key is configured, it calls ai_chat(prompt, api_key, model, system_prompt)
+        # For offline demo, we provide smart native reasoning with speech output:
+        if api_key is equal to "sk-test-demo"
+            set response to ""
+            if contains(check_query, "who are you") or contains(check_query, "name")
+                set response to "I am the Falcon AI Assistant, designed by Harshil Zore!"
+            else if contains(check_query, "time") or contains(check_query, "date")
+                set response to "Current system time is: " + date_string()
+            else if contains(check_query, "joke")
+                set response to "Why do programmers wear glasses? Because they do not C sharp!"
+            else
+                set response to "I processed your question: '" + user_query + "'. Connect your OpenAI key in api_key to unlock unrestricted real-time neural responses!"
+            end
+            
+            show "Falcon AI: " + response
+            speak(response, 1.0)
+        else
+            set ai_reply to ai_chat(user_query, api_key, "gpt-3.5-turbo", "You are Falcon AI, an intelligent, helpful voice assistant created by Harshil Zore.")
+            show "Falcon AI: " + ai_reply
+            speak(ai_reply, 1.0)
+        end
+    end
+end
